@@ -1,15 +1,17 @@
 import numpy as np
-
-from rydberg_research.signal import amplitude_spectrum
+from rydberg_research.signal import amplitude_spectrum, power_spectral_density
 
 
 def test_amplitude_spectrum_finds_tone():
-    fs = 100_000.0
-    n = 10_000
-    tone_hz = 5_000.0
-    time_s = np.arange(n) / fs
-    samples = 0.25 * np.cos(2 * np.pi * tone_hz * time_s)
-    frequency, amplitude = amplitude_spectrum(samples, fs)
-    peak = int(np.argmax(amplitude))
-    assert abs(frequency[peak] - tone_hz) < 1e-9
-    assert abs(amplitude[peak] - 0.25) < 1e-3
+    fs, n, tone = 100_000.0, 10_000, 5_000.0
+    t = np.arange(n)/fs
+    f, a = amplitude_spectrum(0.25*np.cos(2*np.pi*tone*t), fs)
+    peak = int(np.argmax(a))
+    assert abs(f[peak]-tone) < 1e-9
+    assert abs(a[peak]-0.25) < 1e-3
+
+
+def test_psd_shape_and_nonnegative():
+    f, p = power_spectral_density(np.random.default_rng(1).normal(size=4096), 1e6)
+    assert f.shape == p.shape
+    assert np.all(p >= 0)
