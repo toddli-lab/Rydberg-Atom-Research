@@ -1,0 +1,55 @@
+project:
+  id: dielectric-waveguide-coupling
+  status: requirements-capture
+  description: "Parametric study of microwave coupling and field quality over a Rydberg vapor-cell active volume"
+
+frequency:
+  center_hz: null
+  sweep_start_hz: null
+  sweep_stop_hz: null
+
+cell:
+  outer_dimensions_m: null
+  wall_thickness_m: null
+  orientation: null
+  active_volume_definition: null
+
+optics:
+  probe_wavelength_m: 8.52e-7
+  coupling_wavelength_m: 5.09e-7
+  beam_axes_and_clearances: null
+
+materials:
+  dielectric:
+    name: null
+    relative_permittivity: null
+    loss_tangent: null
+    frequency_hz: null
+    source: null
+    uncertainty: null
+  enclosure:
+    name: null
+    conductivity_s_per_m: null
+    source: null
+
+package:
+  maximum_dimensions_m: null
+  connector_and_feed_constraints: null
+  mounting_constraints: null
+
+excitation:
+  port_type: null
+  incident_power_w: null
+  reference_impedance_ohm: 50
+  normalization: "must explicitly state incident or accepted power"
+
+solver:
+  software: null
+  version: null
+  automation_interface: null
+  mesh_convergence_target: null
+
+provenance:
+  parameter_owner: null
+  last_reviewed: null
+  notes: "Null values are intentionally unfilled. Do not invent missing inputs."
