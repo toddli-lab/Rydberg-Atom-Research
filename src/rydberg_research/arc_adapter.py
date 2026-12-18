@@ -11,7 +11,7 @@ except ImportError as exc:
 
 BOHR_RADIUS_M = physical_constants["Bohr radius"][0]
 ELEMENTARY_CHARGE_C = physical_constants["elementary charge"][0]
-ATOMIC_DIPOLE_C_M = BOHR_RADIUS_M * ELEMENTARY_CHARGE_C
+ATOMIC_DIPOLE_C_M = BOHR_RADIUS_M*ELEMENTARY_CHARGE_C
 EV_TO_J = physical_constants["electron volt"][0]
 
 
@@ -24,13 +24,16 @@ class FineStructureState:
     label: str = ""
 
     def validate(self) -> None:
+        if not isinstance(self.n, int) or not isinstance(self.l, int):
+            raise ValueError("n and l must be integers")
         if self.n < 1 or self.l < 0 or self.l >= self.n:
             raise ValueError("Require n >= 1 and 0 <= l < n")
-        if self.j not in (self.l - 0.5, self.l + 0.5) or self.j <= 0:
+        if not (self.j == self.l-0.5 or self.j == self.l+0.5) or self.j <= 0:
             raise ValueError("j must be an allowed positive l +/- 1/2 value")
         if self.mj is not None:
-            if abs(self.mj) > self.j or abs(2 * self.mj - round(2 * self.mj)) > 1e-9:
-                raise ValueError("mj must be an allowed integer/half-integer projection")
+            if (not abs(self.mj) <= self.j
+                or abs((self.j-abs(self.mj))-round(self.j-abs(self.mj))) > 1e-9):
+                raise ValueError("mj must run from -j to +j in integer steps")
 
 
 class Cs133ARC:
@@ -43,18 +46,16 @@ class Cs133ARC:
         state.validate()
         energy_ev = float(self.atom.getEnergy(state.n, state.l, state.j))
         return {
-            **asdict(state),
-            "atom": "Cs-133",
+            **asdict(state), "atom": "Cs-133",
             "energy_relative_to_ionization_ev": energy_ev,
-            "energy_relative_to_ionization_j": energy_ev * EV_TO_J,
+            "energy_relative_to_ionization_j": energy_ev*EV_TO_J,
             "quantum_defect": float(self.atom.getQuantumDefect(state.n, state.l, state.j)),
             "backend": "ARC Caesium",
             "retrieved_utc": datetime.now(timezone.utc).isoformat(),
         }
 
-    def dipole_matrix_element_c_m(
-        self, initial: FineStructureState, final: FineStructureState, q: int
-    ) -> float:
+    def dipole_matrix_element_c_m(self, initial: FineStructureState,
+                                  final: FineStructureState, q: int) -> float:
         """Return absolute Zeeman-resolved dipole matrix element in C m."""
         initial.validate()
         final.validate()
@@ -62,8 +63,7 @@ class Cs133ARC:
             raise ValueError("Both states must specify mj")
         if q not in (-1, 0, 1):
             raise ValueError("q must be -1, 0 or +1")
-        value_au = self.atom.getDipoleMatrixElement(
+        value = self.atom.getDipoleMatrixElement(
             initial.n, initial.l, initial.j, initial.mj,
-            final.n, final.l, final.j, final.mj, q,
-        )
-        return abs(float(value_au)) * ATOMIC_DIPOLE_C_M
+            final.n, final.l, final.j, final.mj, q)
+        return abs(float(value))*ATOMIC_DIPOLE_C_M

@@ -1,32 +1,29 @@
 # Development roadmap
 
-## Phase 1 — Reproducible foundation
-- [x] Repository structure and scientific conventions
-- [x] Ideal resonant AT field conversion with peak/RMS distinction
-- [x] Plane-wave power density and effective-aperture utilities
-- [x] Hann-window FFT amplitude spectrum
-- [x] Unit tests and runnable examples
+## Implemented foundation
+- [x] SI conventions, ideal resonant two-level AT field inference
+- [x] Plane-wave power density and ideal antenna effective aperture
+- [x] Hann-window FFT amplitude spectrum and one-sided PSD
+- [x] ARC fine-structure adapter for Cs energies, quantum defects and DME queries
+- [x] Three-level ladder EIT response and counter-propagating 1-D Doppler average
+- [x] Stationary EIT least-squares fit with fixed coherence decay rates
+- [x] Generic user-defined dressed-state Hamiltonian diagonalization
+- [x] Field-ASD to equivalent power using explicit effective aperture and ENBW
+- [x] First-order uncertainty propagation for ideal AT field inference
+- [x] RF cascade gain/noise-figure/compression bookkeeping
+- [x] Complex-symbol EVM and EVM-derived SNR metric
+- [x] Generic numeric CSV import, SHA-256 and JSON metadata sidecar
+- [x] Automated tests and runnable examples for implemented helpers
 
-## Phase 2 — Atomic data and EIT
-- [ ] Traceable Cs-133 quantum-defect and dipole-matrix-element dataset
-- [ ] State labels including n, l, j, m_j and hyperfine/Zeeman specification
-- [ ] ARC comparison workflow with pinned dependency/version
-- [ ] EIT three-level susceptibility model with Doppler averaging
-- [ ] Parameter fitting with confidence intervals and residual diagnostics
+## Still requires verified project-specific inputs or dedicated development
+- [ ] Curated Cs-133 hyperfine/Zeeman constants with source citations and uncertainty
+- [ ] Full optical Bloch model with hyperfine, Zeeman, laser noise and transit effects
+- [ ] Multilevel Cs AT Hamiltonian populated from verified basis and polarization matrix elements
+- [ ] Experimental field calibration and complete uncertainty budget
+- [ ] Effective-aperture/coupling model validated for the actual atomic sensor geometry
+- [ ] TiePie HS6 native/project-file adapter after inspecting a real export sample
+- [ ] Full IQ synchronization, carrier/timing recovery and QPSK demodulation chain
+- [ ] Reproducibility environment lock, automated publication figures and release DOI
 
-## Phase 3 — Microwave measurement and receiver
-- [ ] Multi-level AT model with polarization and Zeeman channels
-- [ ] Field calibration and uncertainty propagation
-- [ ] Receiver noise model and sensitivity in V/m/sqrt(Hz)
-- [ ] Effective-aperture/coupling model justified for actual sensor geometry
-- [ ] Superheterodyne chain budget: conversion loss, noise figure, gain and compression
-- [ ] QPSK/IF demodulation and EVM/SNR analysis
-
-## Phase 4 — Experimental automation and publication
-- [ ] Standardized raw-data metadata and immutable data workflow
-- [ ] Automated figure/table generation
-- [ ] Reproducibility manifests and environment lock
-- [ ] Publication-quality notebooks and technical reports
-- [ ] Release tagging and archival citation
-
-A feature is research-ready only when equations and conventions are documented, input parameters have provenance, tests pass and an example reproduces the result from a clean environment.
+A feature is research-ready only after its equations and conventions are documented,
+inputs have provenance, tests pass and a clean-environment example reproduces it.

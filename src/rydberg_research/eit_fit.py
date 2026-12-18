@@ -37,14 +37,17 @@ def fit_stationary_eit_spectrum(detuning_rad_s, measured_signal, gamma_21_rad_s,
         raise ValueError("input arrays must be finite")
     if component not in ("real", "imag"):
         raise ValueError("component must be 'real' or 'imag'")
-    if gamma_21_rad_s <= 0 or gamma_31_rad_s <= 0:
-        raise ValueError("decay rates must be positive")
+    if not np.isfinite(gamma_21_rad_s) or not np.isfinite(gamma_31_rad_s) or min(gamma_21_rad_s, gamma_31_rad_s) <= 0:
+        raise ValueError("decay rates must be positive and finite")
     lo, hi = fit_rabi_bounds_rad_s
     if not (0 < lo < hi and lo <= initial_rabi_rad_s <= hi):
         raise ValueError("invalid Rabi bounds or initial value")
-    offset_bounds = fit_offset_bounds_rad_s or (-float(np.ptp(x)), float(np.ptp(x)))
-    if not offset_bounds[0] < offset_bounds[1]:
-        raise ValueError("invalid detuning-offset bounds")
+    if fit_offset_bounds_rad_s is None:
+        offset_bounds = (-float(np.ptp(x)), float(np.ptp(x)))
+    else:
+        offset_bounds = fit_offset_bounds_rad_s
+    if not offset_bounds[0] <= 0 <= offset_bounds[1] or not offset_bounds[0] < offset_bounds[1]:
+        raise ValueError("offset bounds must be ordered and contain the initial offset zero")
 
     def model(p):
         response = ladder_coherence_response(x+p[1], 0.0, p[0],
@@ -55,7 +58,7 @@ def fit_stationary_eit_spectrum(detuning_rad_s, measured_signal, gamma_21_rad_s,
     p0 = np.array([initial_rabi_rad_s, 0.0, 1.0, np.mean(y)])
     lower = [lo, offset_bounds[0], -np.inf, -np.inf]
     upper = [hi, offset_bounds[1], np.inf, np.inf]
-    fit = least_squares(lambda p: model(p)-y, p0, bounds=(lower, upper))
+    fit = least_squares(lambda p: model(p)-y, p0, bounds=(lower, upper), x_scale="jac")
     residual = y-model(fit.x)
     ss_res = float(np.sum(residual**2))
     ss_tot = float(np.sum((y-np.mean(y))**2))
