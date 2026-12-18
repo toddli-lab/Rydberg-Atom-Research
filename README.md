@@ -79,7 +79,7 @@ python examples/spectrum_analysis.py
 5. Add tests for reusable calculations and retain an interpretation note.
 6. Cite the source of every atomic constant and fitted apparatus parameter.
 
-Read the [theory notes](docs/theory.md), [experimental configuration](docs/experimental_configuration.md), [data policy](data/README.md) and [roadmap](docs/roadmap.md).
+Read the [theory notes](docs/theory.md), [ARC atomic-data workflow](docs/arc_and_atomic_data.md), [three-level EIT model](docs/eit_model.md), [experimental configuration](docs/experimental_configuration.md), [data policy](data/README.md) and [roadmap](docs/roadmap.md).
 
 ## Current maturity
 
